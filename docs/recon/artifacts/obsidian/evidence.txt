@@ -1,0 +1,252 @@
+Obsidian 1.15.1 evidence (extracted from installed obsidian.asar; observation only, no code copied)
+asar files: app.css (600178), app.js (3365654), enhance.js (12681), help.html (565), help.js (401432), i18n.js (135998), icon.png (29937), index.html (7415), main.js (220175), package.json (260), quicklook.css (105786), quicklook.js (634942), sim.js (17868), starter.html (568), starter.js (454909), worker.js (197865)
+
+== command ids (sample, unique) ==
+app:decrease-font-size
+app:delete-file
+app:go-back
+app:go-forward
+app:increase-font-size
+app:migrate-frontmatter
+app:open-another-vault
+app:open-file
+app:open-help
+app:open-sandbox-vault
+app:open-settings
+app:open-vault
+app:reload
+app:show-debug-info
+app:show-release-notes
+app:show-tab-switcher
+app:switch-vault
+app:toggle-default-new-pane-mode
+app:toggle-left-sidebar
+app:toggle-ribbon
+app:toggle-right-sidebar
+backlink:open
+backlink:open-backlinks
+backlink:toggle-backlinks-in-document
+bases:add-item
+bases:add-view
+bases:change-view
+bases:copy-table
+bases:insert
+bases:new-file
+bookmarks:bookmark-all-tabs
+bookmarks:bookmark-current-heading
+bookmarks:bookmark-current-search
+bookmarks:bookmark-current-section
+bookmarks:bookmark-current-view
+bookmarks:open
+bookmarks:unbookmark-current-view
+canvas:convert-to-file
+canvas:export-as-image
+canvas:jump-to-group
+canvas:new-file
+command-palette:open
+daily-notes
+daily-notes:goto-next
+daily-notes:goto-prev
+editor:add-cursor-above
+editor:add-cursor-below
+editor:attach-file
+editor:clear-formatting
+editor:configure-toolbar
+editor:context-menu
+editor:copy
+editor:cut
+editor:cycle-list-checklist
+editor:delete-paragraph
+editor:download-attachments
+editor:focus
+editor:focus-
+editor:fold-all
+editor:fold-less
+editor:fold-more
+editor:follow-link
+editor:go-end
+editor:go-start
+editor:indent-list
+editor:insert-callout
+editor:insert-codeblock
+editor:insert-embed
+editor:insert-footnote
+editor:insert-horizontal-rule
+editor:insert-link
+editor:insert-mathblock
+editor:insert-table
+editor:insert-tag
+editor:insert-wikilink
+editor:move-caret-down
+editor:move-caret-left
+editor:move-caret-right
+editor:move-caret-up
+editor:open-link-in-new-leaf
+editor:open-link-in-new-split
+editor:open-link-in-new-window
+editor:open-search
+editor:open-search-replace
+editor:paste
+editor:redo
+editor:rename-heading
+editor:save-file
+editor:set-heading
+editor:set-heading-0
+editor:swap-line-down
+editor:swap-line-up
+editor:table-
+editor:toggle-blockquote
+editor:toggle-bold
+editor:toggle-bullet-list
+editor:toggle-checklist-status
+editor:toggle-code
+editor:toggle-comments
+editor:toggle-fold
+editor:toggle-fold-properties
+editor:toggle-highlight
+editor:toggle-inline-math
+editor:toggle-italics
+editor:toggle-keyboard
+editor:toggle-line-numbers
+editor:toggle-numbered-list
+editor:toggle-readable-line-length
+editor:toggle-source
+editor:toggle-spellcheck
+editor:toggle-strikethrough
+editor:undo
+editor:unfold-all
+editor:unindent-list
+file-explorer:duplicate-file
+file-explorer:move-file
+file-explorer:new-file
+file-explorer:new-file-in-current-tab
+file-explorer:new-file-in-new-pane
+file-explorer:new-folder
+file-explorer:open
+file-explorer:reveal-active-file
+file-recovery:open
+global-search:open
+graph:animate
+graph:open
+graph:open-local
+note-composer:extract-heading
+note-composer:merge-file
+note-composer:split-file
+outline:open
+outline:open-for-current
+properties:open
+properties:open-local
+random-note
+switcher:open
+workspace:close
+workspace:close-others
+workspace:close-others-tab-group
+workspace:close-tab-group
+
+== keyword counts in app.js ==
+backlink: 121
+graph: 73
+canvas: 356
+daily-notes: 12
+templates: 27
+command-palette: 7
+quick-switcher: 1
+file-recovery: 11
+outline: 41
+word-count: 3
+page-preview: 5
+note-composer: 6
+bookmarks: 55
+bases: 298
+properties: 192
+sync: 1485
+publish: 102
+webviewer: 39
+random-note: 4
+audio-recorder: 5
+slash-command: 3
+markdown-importer: 1
+zk-prefixer: 4
+slides: 11
+workspaces: 29
+file-explorer: 33
+global-search: 20
+tag-pane: 10
+workspace.json: 2
+community-plugins.json: 2
+core-plugins.json: 3
+appearance.json: 1
+hotkeys.json: 2
+types.json: 2
+.canvas: 165
+callout: 66
+mermaid: 16
+blockId: 8
+requestUrl: 3
+metadataCache: 162
+.obsidian: 15
+
+== CSS tokens (selected observed values) ==
+--font-text-size: 16px
+--line-height-normal: 1.5
+--h1-size: 1.618em
+--h2-size: 1.462em
+--h3-size: 1.318em
+--file-line-width: 700px
+--radius-s: 4px
+--radius-m: 8px
+--radius-l: 12px
+--font-ui-small: 13px
+--font-ui-medium: 15px
+--color-base-00: #ffffff | #1C1C1C | #000
+--color-base-100: #222222 | #dadada | #000
+--interactive-accent: var(--color-accent-1) | var(--color-accent) | SelectedItem
+--text-normal: var(--color-base-100)
+--background-primary: var(--color-base-00)
+
+== i18n ru labels (selected) ==
+Обратные ссылки
+Ежедневные заметки
+Расположение шаблона
+Холст
+Базы данных
+Свойства в документе
+Быстрый переход
+Палитра команд
+Восстановление файлов
+Исходящие связи
+Упоминания без ссылки
+Исключённые файлы и папки будут скрыты или менее заметны в результатах поиска, в автозаполнении ссылок, в Быстром переключении и на Графе.
+
+== sandbox vault files ==
+Adventurer\From plain-text note-taking.md
+Adventurer\From standard note-taking.md
+Adventurer\No prior experience.md
+Formatting\Blockquote.md
+Formatting\Callout.md
+Formatting\Code block.md
+Formatting\Comment.md
+Formatting\Diagram.md
+Formatting\Embeds.md
+Formatting\Emphasis.md
+Formatting\Footnote.md
+Formatting\Format your notes.md
+Formatting\Heading.md
+Formatting\Highlighting.md
+Formatting\Horizontal divider.md
+Formatting\Images.md
+Formatting\Inline code.md
+Formatting\Internal link.md
+Formatting\Links.md
+Formatting\Lists.md
+Formatting\Math.md
+Formatting\Strikethrough.md
+Formatting\Table.md
+Formatting\Task.md
+Guides\Create a vault.md
+Guides\Create your first note.md
+Guides\Get started with Obsidian.md
+Guides\Link notes.md
+Plugins make Obsidian special for you.md
+Start here.md
+Vault is just a local folder.md
