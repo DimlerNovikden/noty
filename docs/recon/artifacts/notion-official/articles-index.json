@@ -1,0 +1,212 @@
+﻿[
+    {
+        "slug":  "intro-to-databases",
+        "len":  10999,
+        "title":  "",
+        "head":  "Intro to databases Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watc"
+    },
+    {
+        "slug":  "create-a-database",
+        "len":  6031,
+        "title":  "",
+        "head":  "Create a database Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watch"
+    },
+    {
+        "slug":  "database-templates",
+        "len":  3986,
+        "title":  "",
+        "head":  "Database templates Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watc"
+    },
+    {
+        "slug":  "relations-and-rollups",
+        "len":  11829,
+        "title":  "",
+        "head":  "Relations \u0026 rollups Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please wat"
+    },
+    {
+        "slug":  "formulas",
+        "len":  9948,
+        "title":  "",
+        "head":  "Intro to formulas In this help doc In a Notion database, you can add a formula property that lets you run all "
+    },
+    {
+        "slug":  "formula-syntax",
+        "len":  14480,
+        "title":  "",
+        "head":  "Formula syntax \u0026 functions In this help doc Notion formulas can operate on various properties and functions. H"
+    },
+    {
+        "slug":  "tasks-and-dependencies",
+        "len":  5322,
+        "title":  "",
+        "head":  "Sub-items \u0026 dependencies In this help doc Use sub-items and dependencies to give depth to any workflow. Learn "
+    },
+    {
+        "slug":  "views-filters-and-sorts",
+        "len":  9399,
+        "title":  "",
+        "head":  "Views, filters, sorts \u0026 groups Play Uh-oh! It looks like your ad blocker is preventing the video from playing."
+    },
+    {
+        "slug":  "tables",
+        "len":  5709,
+        "title":  "",
+        "head":  "Table view Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watch it on "
+    },
+    {
+        "slug":  "boards",
+        "len":  8824,
+        "title":  "",
+        "head":  "Board view Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watch it on "
+    },
+    {
+        "slug":  "calendars",
+        "len":  5521,
+        "title":  "",
+        "head":  "Calendar view Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watch it "
+    },
+    {
+        "slug":  "galleries",
+        "len":  4247,
+        "title":  "",
+        "head":  "Gallery view Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watch it o"
+    },
+    {
+        "slug":  "timelines",
+        "len":  8533,
+        "title":  "",
+        "head":  "Timeline view Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watch it "
+    },
+    {
+        "slug":  "dashboards",
+        "len":  9505,
+        "title":  "",
+        "head":  "Dashboards view In this help doc Learn how to create a dashboard view, add and arrange widgets, and manage per"
+    },
+    {
+        "slug":  "create-links-and-backlinks",
+        "len":  4528,
+        "title":  "",
+        "head":  "Links \u0026 backlinks Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watch"
+    },
+    {
+        "slug":  "customize-and-style-your-content",
+        "len":  10599,
+        "title":  "",
+        "head":  "Style \u0026 customize your page Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Pl"
+    },
+    {
+        "slug":  "duplicate-delete-and-restore-content",
+        "len":  10993,
+        "title":  "",
+        "head":  "Delete \u0026 restore content In this help doc Any content you add to Notion can be duplicated or deleted with a co"
+    },
+    {
+        "slug":  "images-files-and-media",
+        "len":  10534,
+        "title":  "",
+        "head":  "Images, files \u0026 media In this help doc Add more color to your Notion page by uploading images, videos, audio, "
+    },
+    {
+        "slug":  "keyboard-shortcuts",
+        "len":  12319,
+        "title":  "",
+        "head":  "Keyboard shortcuts Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watc"
+    },
+    {
+        "slug":  "math-equations",
+        "len":  5279,
+        "title":  "",
+        "head":  "Math equations In this help doc On any Notion page, you can display beautifully formatted, comprehensible math"
+    },
+    {
+        "slug":  "notion-ai-faqs",
+        "len":  11335,
+        "title":  "",
+        "head":  "What is Notion AI? In this help doc Notion AI is integrated into your Notion workspace so that you can unlock "
+    },
+    {
+        "slug":  "notion-agent",
+        "len":  14519,
+        "title":  "",
+        "head":  "Notion Agent Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watch it o"
+    },
+    {
+        "slug":  "enterprise-search",
+        "len":  3376,
+        "title":  "",
+        "head":  "Enterprise Search Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watch"
+    },
+    {
+        "slug":  "notion-mcp",
+        "len":  14603,
+        "title":  "",
+        "head":  "Connect AI tools to your workspace with Notion MCP Play Uh-oh! It looks like your ad blocker is preventing the"
+    },
+    {
+        "slug":  "import-data-into-notion",
+        "len":  20936,
+        "title":  "",
+        "head":  "Import data into Notion In this help doc If your docs, notes, and spreadsheets are spread across different app"
+    },
+    {
+        "slug":  "export-your-content",
+        "len":  10740,
+        "title":  "",
+        "head":  "Export your content In this help doc Need to share your content in PDF, CSV, or HTML format? We got you covere"
+    },
+    {
+        "slug":  "back-up-your-data",
+        "len":  5590,
+        "title":  "",
+        "head":  "Back up your data In this help doc Your data is safe in Notion. Everything is stored in the cloud, and we keep"
+    },
+    {
+        "slug":  "comments-mentions-and-reminders",
+        "len":  11361,
+        "title":  "",
+        "head":  "Comments, mentions \u0026 reactions In this help doc Use comments and mentions to work with others asynchronously. "
+    },
+    {
+        "slug":  "sharing-and-permissions",
+        "len":  20219,
+        "title":  "",
+        "head":  "Sharing \u0026 permissions settings Play Uh-oh! It looks like your ad blocker is preventing the video from playing."
+    },
+    {
+        "slug":  "intro-to-teamspaces",
+        "len":  8247,
+        "title":  "",
+        "head":  "Intro to teamspaces Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please wat"
+    },
+    {
+        "slug":  "notion-for-desktop",
+        "len":  7946,
+        "title":  "",
+        "head":  "Notion for desktop In this help doc You can use Notion on your Mac or PC as a downloadable desktop application"
+    },
+    {
+        "slug":  "notion-for-mobile",
+        "len":  2941,
+        "title":  "",
+        "head":  "Notion for mobile In this help doc You can download Notion on your iOS or Android device for easy access on th"
+    },
+    {
+        "slug":  "synced-blocks",
+        "len":  3247,
+        "title":  "",
+        "head":  "Synced blocks In this help doc Notion allows you to sync content across pages or workspaces. This means more r"
+    },
+    {
+        "slug":  "code-blocks",
+        "len":  2232,
+        "title":  "",
+        "head":  "Code blocks Play Uh-oh! It looks like your ad blocker is preventing the video from playing. Please watch it on"
+    },
+    {
+        "slug":  "create-a-subpage",
+        "len":  1783,
+        "title":  "",
+        "head":  "Create a subpage In this help doc There are no folders in Notion. Instead, you can organize pages inside pages"
+    }
+]

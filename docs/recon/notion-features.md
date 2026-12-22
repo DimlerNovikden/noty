@@ -5,6 +5,8 @@
 
 > **Ключевая находка clean-room.** `notion.org.ru` — **не** приложение и **не** официальный сайт Notion. Его `llms.txt` сообщает: «Сайт не является официальным сайтом Notion Labs. Примеры интерактивных интерфейсов учебные. Кнопки „Попробовать“ ведут через `/go/` в приложении… Это отдельный продукт, а не регистрация Notion… 24 скачиваемых ZIP содержат HTML-заготовки с обычными таблицами; это не нативные базы Notion с формулами и связями».
 > Официальные `notion.com` и `notion.so` из сети этой машины недоступны (таймаут). Поэтому ниже: **[сайт]** — подтверждено на `notion.org.ru`; **[внешн.]** — общеизвестная функция Notion, не проверявшаяся на целевом сайте (использовать как ориентир для матрицы, не как факт recon).
+>
+> **Обновление 2026-12-23 (повторная проверка).** Notion установлен и запущен: официальное desktop-приложение `com.notion.app.desktop.notion 7.48.0.0` (WindowsApps, `resources/app.asar` = Notion 7.48.0, окно «Welcome to Notion» — онбординг без авторизованного рабочего пространства, интерактивные сценарии внутри workspace не проверялись). Сеть до `notion.com`/`notion.so` открылась; официальный Help Center загружен и сохранён (35 статей + 2 скриншота в `docs/recon/artifacts/notion-official/`). Подтверждённые официальной справкой функции — в §5.
 
 ## 1. Карта страниц
 
@@ -100,6 +102,83 @@
 
 ## 4. Ограничения recon и что проверить дополнительно
 
-1. `notion.com`/`notion.so` недоступны из этой сети; расширенный список функций Notion взят из общеизвестных публичных сведений и помечен **[внешн.]**. При появлении доступа стоит сверить официальную справку (help) и обновить раздел 2.
+1. ~~`notion.com`/`notion.so` недоступны из этой сети~~ — **снято 2026-12-23**: доступ восстановлен, официальная справка загружена (§5). Официальное desktop-приложение установлено (7.48.0.0), но в recon оно было на экране «Welcome to Notion» без рабочего пространства — сценарии внутри рабочего пространства по-прежнему не прокликивались; источник официальных фактов — Help Center.
 2. `notion.org.ru` не содержит настоящего редактора блоков, баз с relations/rollups/formulas, AI-чата, совместной работы, импорта/экспорта, мобильного приложения. Эти функции спроектированы в `docs/recon/feature-matrix.md` как самостоятельные требования NotY.
 3. Все интерактивные сценарии сайта воспроизведены и сохранены в `recon.json`; повторный запуск: `python tools/recon/notion_scrape.py`.
+4. Доступ к `notion.com/help` получен без авторизации; часть статей посвящена платным планам (Notion AI, Dashboards — Business/Enterprise) — это отмечено в §5.
+
+## 5. Повторная проверка: официальный Notion 7.48.0 и notion.com/help (2026-12-23)
+
+Артефакты: `docs/recon/artifacts/notion-official/` — `help.html`, `help-category-databases.png`, `help-relations-and-rollups.png`, `articles/*.txt` (35 статей), `articles-index.json`; исходники: `notion.com/help/category/*` и `notion.com/help/<slug>`.
+
+### 5.1. Установленное приложение
+
+| Параметр | Значение |
+| --- | --- |
+| Пакет | `com.notion.app.desktop.notion` 7.48.0.0 (MSIX, `C:\Program Files\WindowsApps\...`) |
+| `resources/app.asar` | Notion 7.48.0 (Electron), внутри `.webpack/main` (index.js 3.9 МБ), renderer, ClientMcpHostWorker, SqliteServer |
+| `resources/version` | 45.3.1 |
+| Окно при запуске | «Welcome to Notion» (онбординг; вход в workspace не выполнялся) |
+| Наблюдение | В `package.json` — `@notionhq/shared-clientMcp`, `@notionhq/ai-meetingNotes`, `better-sqlite3`, `@tanstack/react-table`, `@atlaskit/pragmatic-drag-and-drop`; в `config.json` — `"offline": true` |
+
+Вывод: desktop-приложение — Electron-оболочка с локальным SQLite-кэшем и MCP-хостом; для NotY это подтверждает разумность локального индекса и даёт ориентир по функциям (MCP/агенты — вне MVP).
+
+### 5.2. Представления баз данных (официальная справка)
+
+Источники: `articles/views-filters-and-sorts.txt`, `tables.txt`, `boards.txt`, `calendars.txt`, `galleries.txt`, `timelines.txt`, `dashboards.txt`.
+
+- **Table**: строки = страницы, колонки = свойства.
+- **Board**: группировка по свойству (status, assignee, priority…), Kanban-перемещение.
+- **Timeline**: хронологическое отображение по датам (start/end).
+- **Calendar**: по свойству Date, многодневные события.
+- **List**: минималистичный список.
+- **Gallery**: карточки с превью/обложками (Files & media).
+- **Chart**: столбчатые/линейные/кольцевые диаграммы по данным базы.
+- **Dashboard** (Business/Enterprise): компоновка виджетов (table, board, calendar, chart, timeline) в одном экране.
+- **Form** (упоминается в статье экспорта: «can't export a Form view») — формы ввода.
+- Общее: несколько представлений одной базы, общие фильтры/сортировки/группировки на представление (`views-filters-and-sorts`).
+
+Для NotY: целевые 6 представлений — Table, Board, Calendar, List, Gallery, Timeline; Chart/Dashboard/Form — вне MVP (Could/Out).
+
+### 5.3. Relations, rollups, формулы
+
+Источники: `articles/relations-and-rollups.txt`, `formulas.txt`, `formula-syntax.txt`, `tasks-and-dependencies.txt`.
+
+- **Relations**: свойства-связи между базами; двусторонние (синхронизируются в обе стороны) и односторонние; при дублировании базы связь становится односторонней; при экспорте в CSV связи выгружаются как URL-текст и не восстанавливаются при импорте.
+- **Rollups**: агрегаты по связанным страницам: *Show original*, *Show unique values*, *Count all*, *Count values*, *Sum*, *Average*, *Min*, *Max*, *Range*, *Median* и др.; **rollup поверх rollup запрещён** (защита от циклов); в table/board есть «Calculate» по колонке.
+- **Formulas**: свойство-формула на основе других свойств, встроенных значений и функций (примеры: `dateAdd`, `formatDate`, `if`, работа со связанными свойствами); редактор с подсказками; Notion AI помогает писать формулы.
+- **Tasks & dependencies**: подзадачи и зависимости между задачами (для таймлайна).
+
+### 5.4. Ссылки, backlinks, блоки
+
+Источники: `articles/create-links-and-backlinks.txt`, `synced-blocks.txt`, `customize-and-style-your-content.txt`, `math-equations.txt`, `code-blocks.txt`, `images-files-and-media.txt`, `keyboard-shortcuts.txt`, `duplicate-delete-and-restore-content.txt`.
+
+- Ссылка на страницу: `@`-упоминание, команда `[[`, команда `+`; ссылка-блок через `/link`.
+- **Backlinks**: автоматически создаются при `@`-упоминании; счётчик `{N} backlinks` под заголовком страницы/в свойствах; видны только страницы с доступом.
+- **Synced blocks**: один блок с контентом в нескольких местах; правка отражается везде.
+- Блоки и форматирование: callout, code blocks, math equations (KaTeX-подобный синтаксис), изображения/файлы/медиа, вложенные страницы, шаблоны баз (`database-templates`), Markdown-шорткаты и клавиатурные сокращения (`Cmd/Ctrl+P/K` — поиск/переход, `Cmd/Ctrl+F` — поиск по странице).
+- Корзина, дублирование, восстановление, история версий (статья `duplicate-delete-and-restore-content`).
+
+### 5.5. Импорт и экспорт
+
+Источники: `articles/import-data-into-notion.txt`, `export-your-content.txt`, `back-up-your-data.txt`.
+
+- **Импорт в Notion**: `.txt`, `.md`/`.markdown`, `.docx`, `.csv`, `.html`, `.pdf`, `.zip`; плюс импортёры Confluence, Asana, Evernote, Trello и др.; импорт доступен на desktop/web (не на мобильных); лимит файлового хранилища Free 512 МБ; при превышении импортируется что можно, пропуски перечисляются.
+- **Экспорт из Notion**: PDF; **Markdown & CSV** — обычные страницы → `.md`, полноформатные базы → `.csv` + `.md` для подстраниц, callout-блоки экспортируются как HTML (нет Markdown-эквивалента); HTML (с комментариями); экспорт всей рабочей области.
+- Для NotY: импортёр ориентируется на `.md` + `.csv` + HTML-callout'ы + `ZIP`; CSV-связи не восстановимы (честно сообщать в отчёте импорта).
+
+### 5.6. Notion AI
+
+Источники: `articles/notion-ai-faqs.txt`, `notion-agent.txt`, `enterprise-search.txt`, `notion-mcp.txt`.
+
+- **Notion AI** (Business/Enterprise, ограниченные пробные ответы на Free/Plus): Notion Agent (создаёт/редактирует страницы и базы с контекстом workspace и подключённых приложений, с теми же правами, что у пользователя), Enterprise Search (поиск по workspace и коннекторам Slack/Google Drive/Jira с цитированием источников), Notetaker (транскрипция/саммари встреч), inline-улучшение текста, AI-блоки, перевод, **Autofill** свойств баз, генерация формул, работа с файлами; **Notion MCP** для подключения внешних AI-клиентов.
+- Для NotY (MVP): AI-панель с явным согласием, BYO-key/локальный Ollama, Q&A по vault через FTS5-ретривал и показ источников; агенты, коннекторы, MCP, Notetaker — вне MVP.
+
+### 5.7. Совместная работа и права
+
+Источники: `articles/sharing-and-permissions.txt`, `comments-mentions-and-reminders.txt`, `intro-to-teamspaces.txt`, `notion-for-desktop.txt`, `notion-for-mobile.txt`.
+
+- Права на страницу/базу, приглашения, гости, публичные ссылки/сайты, комментарии и упоминания, напоминания, командные пространства (teamspaces), роли участник/админ/гость/группы.
+- Desktop: вкладки делят один процесс, одно окно — одно workspace, push-уведомления. Mobile: чтение/редактирование/комментарии, мобильные виджеты.
+- Для NotY: в MVP — локальная работа; совместная работа/комментарии/публикация — Out (см. F52), обмен через Markdown/экспорт.
+

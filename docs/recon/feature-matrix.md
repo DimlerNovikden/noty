@@ -42,11 +42,11 @@
 | F21 | Представление Board / Kanban | Notion | Must | Группировка по select/status, drag&drop карточек между колонками | Доступность drag&drop (альтернатива с клавиатуры) |
 | F22 | Представление Calendar | Notion | Must | Месячная сетка по date-свойству, карточки по дням, создание по клику | Даты без времени, таймзоны |
 | F23 | Представление List | Notion | Must | Компактный список строк с настраиваемыми полями | — |
-| F24 | Представление Gallery | Notion | Should | Карточки с обложкой/превью и свойствами | Цель — 6 представлений; DoD минимум 4 |
-| F25 | Представление Timeline | Notion | Should | Гант по start/end датам, зум | Цель — 6 представлений; DoD минимум 4 |
+| F24 | Представление Gallery | Notion | Should | Карточки с обложкой/превью и свойствами | Цель — 6 представлений; DoD минимум 4. Официально у Notion также Chart, Dashboard (Business/Enterprise), Form — вне MVP |
+| F25 | Представление Timeline | Notion | Should | Гант по start/end датам, зум | Цель — 6 представлений; DoD минимум 4. Официальный список Notion: Table, Board, Timeline, Calendar, List, Gallery, Chart, Dashboard, Form (подтверждено help, 2026-12-23) |
 | F26 | Типизированные свойства | Notion | Must | Rust-enum `PropertyType`: text, number, select, multi_select, status, date, checkbox, url, email, tags, created_time, updated_time, relation, rollup, formula | Валидация значений на границе; миграция типов |
 | F27 | Relations (односторонние/двусторонние) | Notion | Must | `db_relations` (from_row, to_row, property_id) + обратные ссылки | Каскадное удаление; производительность |
-| F28 | Rollups | Notion | Must | Rust-движок агрегатов: count, sum, avg, min, max, list, percent_empty, checked/unchecked | Циклы связей; лимит глубины |
+| F28 | Rollups | Notion | Must | Rust-движок агрегатов: show original, show unique values, count all, count values, sum, average, min, max, range, median, list, percent_empty, checked/unchecked | Циклы связей; лимит глубины; rollup поверх rollup запрещён (как в Notion) |
 | F29 | Формулы | Notion | Must | Крейт `noty-formula`: лексер + Pratt-парсер + интерпретатор `Value`; функции if, concat, date*, prop(), relation; без `eval` | Безопасность (нет произвольного кода), понятные ошибки, кэш значений |
 | F30 | Фильтры, сортировки, группировки, конфигурация представлений | Notion | Must | JSON-конфиг view; параметризованные SQL-запросы; фильтры в Rust | SQL-инъекции исключены плейсхолдерами; сложные фильтры |
 | F31 | Inline-редактирование, страница строки, редактор схемы | Notion | Must | UI-компоненты; открытие заметки-строки; добавление/удаление/переименование свойств | Согласованность с Markdown |
@@ -65,7 +65,7 @@
 | ID | Функция | Источник | Приоритет | Реализация в NotY | Риски / примечания |
 | --- | --- | --- | --- | --- | --- |
 | F42 | Импорт Obsidian vault | Obsidian | Must | Копирование папки (или импорт в текущий vault) + разбор frontmatter/wikilinks/embeds/вложений; отчёт о пропущенных файлах | Большие vault, конфликты имён, не-UTF8 файлы, zip-slip |
-| F43 | Импорт экспорта Notion (Markdown/HTML/CSV, zip) | Notion | Must | Распаковка zip с защитой от path traversal; HTML→блоки (без выполнения скриптов); CSV→база; ссылки Notion → wikilinks | Частичная точность (вложенные базы, формулы Notion не переносятся 1:1) — честный отчёт импорта |
+| F43 | Импорт экспорта Notion (Markdown/HTML/CSV, zip) | Notion | Must | Распаковка zip с защитой от path traversal; HTML→блоки (без выполнения скриптов; callout в экспорте Notion — HTML); CSV→база; ссылки Notion → wikilinks | Официальный экспорт: Markdown & CSV (база → CSV + .md подстраниц), HTML, PDF; CSV-связи экспортируются как URL-текст и не восстанавливаются — честный отчёт импорта |
 | F44 | Экспорт vault в Markdown/ZIP и HTML | Obsidian + Notion | Should | ZIP-архив `.md` + вложения; HTML-экспорт заметки | Размер архива; потоковая запись |
 | F45 | Импорт HTML-шаблонов (формат заготовок notion.org.ru) | Notion | Should | Парсер HTML-таблиц/заголовков → Markdown-шаблон + база | Только собственные тестовые фикстуры, не контент сайта |
 
@@ -75,7 +75,7 @@
 | --- | --- | --- | --- | --- | --- |
 | F46 | Плагинная система: WASM-песочница, манифест разрешений | Obsidian | Must | `wasmi` (чистый Rust, работает на Android) + манифест `noty-plugin.json` (разрешения: notes.read/write, network, ui); плагины в `.noty/plugins/<id>/`; выключены по умолчанию | Безопасность host-функций; лимиты памяти/времени; отсутствие WASI FS по умолчанию |
 | F47 | Plugin host API + пример плагина (задачи/шаблоны) | Obsidian | Must | Host-функции: чтение заметок, список тегов, регистрация команд, запись в текущую заметку; пример `example-tasks` (собрать задачи из заметок) на Rust→wasm32 | Размер и сложность SDK; документация API |
-| F48 | AI-панель: суммаризация, черновики, Q&A по vault | Notion AI + Smart Connections | Must | UI-панель; retrieval: FTS5 top-k чанков → провайдер (OpenAI-совместимый API или локальный Ollama); всегда показывать, какие заметки отправляются | Галлюцинации, приватность; явное согласие на каждый запрос/сессию |
+| F48 | AI-панель: суммаризация, черновики, Q&A по vault | Notion AI + Smart Connections | Must | UI-панель; retrieval: FTS5 top-k чанков → провайдер (OpenAI-совместимый API или локальный Ollama); всегда показывать, какие заметки отправляются | Официальный Notion AI: Agent, Enterprise Search с цитированием, Notetaker, AI-блоки, Autofill, формулы, MCP — в MVP берём только суммаризацию/черновики/Q&A с согласием; галлюцинации, приватность |
 | F49 | Настройка AI-провайдера, ключи в OS keychain, локальная модель | Notion AI | Must | `keyring` crate (Windows Credential Manager / Android Keystore через плагин), base URL, модель; ключ не пишется в файлы; без ключа AI выключен | Совместимость keychain на Android; таймауты/ошибки сети |
 | F50 | Локальные эмбеддинги / семантический поиск | Smart Connections | Could | Опционально: внешний Ollama embeddings или ONNX-модель; хранение векторов в SQLite | Размер модели, мобильная производительность — вне MVP |
 | F51 | Опциональная синхронизация (CRDT, E2EE) | Notion/Obsidian Sync | Could | Automerge/Yrs поверх файлов + E2EE; транспорт — папка/WebDAV/свой сервер | Не входит в MVP; не блокирует локальную работу |

@@ -3,7 +3,7 @@
 Установленная версия: **Obsidian 1.15.1** (`%LOCALAPPDATA%\Programs\Obsidian`).
 Метод: анализ установленных ресурсов **без исполнения кода приложения** — распаковка `obsidian.asar` и `app.asar` через `@electron/asar`, просмотр структуры, i18n-строк, CSS-токенов, встроенных sandbox-заметок; плюс публичные описания плагинов. Код не копируется (см. `clean-room-policy.md`).
 
-Ограничение: профиль `%APPDATA%\obsidian` чистый — `obsidian.json` и vault отсутствуют, community-плагины не установлены. Поведение плагинов ниже — из публичной документации/общеизвестных сведений, помечено **[внешн.]**.
+Ограничение: на момент первого прохода профиль `%APPDATA%\obsidian` был чистым. **2026-12-23 выполнена повторная проверка на живом vault** (см. §9): приложение запущено, vault создан, community-плагины по-прежнему не установлены. Поведение плагинов ниже — из публичной документации/общеизвестных сведений, помечено **[внешн.]**; данные §9 — наблюдение на живой установке.
 
 ## 1. Хранилище: vault = локальная папка
 
@@ -100,6 +100,22 @@
 
 ## 8. Ограничения recon
 
-1. Нет живого vault и community-плагинов — их поведение не запускалось; таблица плагинов основана на публичных описаниях.
+1. Community-плагины не установлены — их поведение не запускалось; таблица плагинов основана на публичных описаниях. Живой vault проверен (§9), но кастомных плагинов/тем в нём нет.
 2. Точный JSON-формат `.canvas` и Bases-файлов (`.base`) не извлекался; для совместимости потребуется отдельный ADR и фикстуры.
-3. Список core-плагинов актуален для 1.15.1 и может отличаться в других версиях.
+3. Список core-плагинов актуален для 1.15.1 и может отличаться в версии 1.16.2 (обновление скачано, см. §9).
+
+## 9. Повторная проверка на живой установке (2026-12-23)
+
+Артефакты: `docs/recon/artifacts/obsidian/evidence.txt` (извлечённые строки asar), `docs/recon/artifacts/obsidian/app-live.png` (скриншот окна Obsidian; поверх — плавающая панель DeskDive «Готово / Стоп», не часть Obsidian).
+
+- **Процесс**: Obsidian 1.15.1 запущен, заголовок окна «Добро пожаловать - Obsidian Vault - Obsidian 1.15.1». В `%APPDATA%\obsidian` лежит скачанное обновление `obsidian-1.16.2.asar` (25.6 МБ) — при следующем запуске версия обновится; `obsidian.json` указывает на единственный открытый vault.
+- **Vault**: `C:\Users\Дима\Documents\Obsidian Vault` — создан мастером, содержит `Добро пожаловать.md` (402 Б) и `.obsidian/`:
+  - `app.json` — `{}`;
+  - `appearance.json` — `{"showRibbon": false}` (лента слева скрыта);
+  - `core-plugins.json` — включены: `file-explorer`, `global-search`, `switcher`, `graph`, `backlink`, `canvas`, `outgoing-link`, `tag-pane`, `properties`, `page-preview`, `daily-notes`, `templates`, `note-composer`, `command-palette`, `editor-status`, `bookmarks`, `outline`, `word-count`, `file-recovery`, `sync`, `bases`; выключены по умолчанию: `footnotes`, `slash-command`, `zk-prefixer`, `random-note`, `slides`, `audio-recorder`, `workspaces`, `publish`, `webviewer`;
+  - `workspace.json` — split из двух областей: слева вкладка `markdown` (`Добро пожаловать.md`, режим `source`), справа вкладка `graph`; ключи верхнего уровня: `main`, `left`, `right`, `left-ribbon`, `active`, `lastOpenFiles`;
+  - `graph.json` — параметры графа по умолчанию: `showTags: false`, `showAttachments: false`, `hideUnresolved: false`, `showOrphans: true`, `linkDistance: 250`, `repelStrength: 10`, `centerStrength: 0.5187`, `scale: 1`.
+- **Подтверждено вживую**: wikilink `[[создайте ссылку]]` в приветственной заметке создаёт в графе узел-заглушку «создайте ссылку», связанный с «Добро пожаловать» (видно на скриншоте); статус-бар показывает «Обратных ссылок: 0», «Слов: 29», «Символов: 248».
+- **Чего нет в живом vault**: папок `plugins/`, `themes/`, `snippets/`; community-плагины и темы не установлены. Поведение Templater/Dataview/Smart Connections/Tasks/Calendar/Excalidraw остаётся по публичным описаниям.
+- **Шаблоны/дневные заметки**: core-плагины `templates` и `daily-notes` включены, но их конфигурационные файлы (`templates.json`, `daily-notes.json`) появляются только после настройки — в vault их пока нет. NotY будет хранить аналогичные настройки в `.noty/` (см. Фазу B).
+- **Приватность**: граф содержит только локальные узлы; сетевые функции (Sync/Publish/Web viewer) в recon не включались.
