@@ -75,7 +75,7 @@
 | F51 | Синхронизация (CRDT/E2EE) | ❌ | Could |
 | F52 | Realtime-коллаборация | ❌ | Out |
 | F53 | Шифрование at rest | ❌ | Could |
-| F54 | Android-сборка | 🟡 | APK собран: `noty-0.1.0-android-arm64-debug.apk` (30 МБ, debug-подпись, в релизе v0.1.0). Из-за кириллицы в пути сборка шла из ASCII-копии `C:\noty-build` с ASCII-джанкшенами SDK/Rust и `libunwind.a` в sysroot NDK. Установка на устройство M2010J19CG заблокирована MIUI (`INSTALL_FAILED_USER_RESTRICTED`) — нужно включить «Установка через USB» на телефоне; запуск на устройстве не проверен |
+| F54 | Android-сборка | ✅/🟡 | APK собран (30 МБ, debug-подпись) и **проверен на реальном устройстве realme RMX3085 (Android 13, arm64)**: установка, запуск, демо-хранилище, редактор, создание заметки, поиск, граф, 6 представлений базы, ландшафт, kill/restart-персистентность — **9/10 шагов Android e2e** (`tests/e2e/android.mjs`, WebView CDP). 10-й шаг (авиарежим/индикатор офлайна) упал из-за CSS-бага (бейдж был внутри `display:none` statusbar) — исправлено, но не перепроверено: устройство отключилось от USB. Сборка из ASCII-копии `C:\noty-build` (кириллица в пути ломает NDK lld); в релизе v0.1.1 — исправленный APK |
 | F55 | Desktop Windows/Linux | 🟡 | Windows: release-сборка (NSIS 2.66 МБ, MSI 3.5 МБ, exe 6.8 МБ), e2e 19/19; Linux: сборка в CI; macOS — нет |
 | F56 | Мобильный UI: bottom nav, quick capture | ✅ | bottom nav, drawer, адаптив; e2e на 390×844; отдельной шторки Quick capture нет (новая заметка через `+`) |
 | F57 | Офлайн-режим и индикатор | ✅ | всё локально; бейдж «Офлайн» при `navigator.onLine=false` |
@@ -93,6 +93,12 @@
 | F64 | Дизайн-система, WCAG 2.2 AA | ✅ | `tokens.json` + `check_contrast.py` (все пары), темы, фокус, `aria`; скриншоты |
 | F65 | Локализация ru/en | ❌ | интерфейс на русском |
 | F66 | CI | ✅ | `.github/workflows/ci.yml`: fmt/clippy/test/deny/desktop/e2e/android; зелёность на GitHub — после публикации |
+
+## Публикация v0.1.1 (актуальный релиз)
+
+- Релиз: https://github.com/DimlerNovikden/noty/releases/tag/v0.1.1 — Android-фиксы (safe-area topbar, мобильный offline-бейдж, сид демо-хранилища, landscape/клавиатура в e2e), обновлённый APK (`SHA256 60ae6f7d…`) и `SHA256SUMS.txt`; 6 ассетов, latest.
+- Android e2e: `tests/e2e/android.mjs` (adb forward WebView DevTools → Playwright CDP), 9/10 шагов на realme RMX3085; offline-шаг перепроверить при повторном подключении устройства (команда: `adb shell cmd connectivity airplane-mode enable/disable`, ожидается видимый бейдж `#status-offline`).
+- Сборка APK: `tools/repack_android.py` (strip debug-символов + zipalign + подпись debug-ключом, 179 МБ → 30 МБ).
 
 ## Публикация v0.1.0
 
