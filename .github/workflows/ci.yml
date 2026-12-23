@@ -95,7 +95,7 @@ jobs:
             Invoke-WebRequest -Uri "https://go.microsoft.com/fwlink/p/?LinkId=2124703" -OutFile "$env:TEMP\MicrosoftEdgeWebview2Setup.exe"
             Start-Process -FilePath "$env:TEMP\MicrosoftEdgeWebview2Setup.exe" -ArgumentList "/silent","/install" -Wait
           }
-      - run: npx tauri build --debug --no-bundle
+      - run: npx tauri build --debug --no-bundle --config src-tauri/tauri.e2e.conf.json
       - run: node tests/e2e/run.mjs
       - uses: actions/upload-artifact@v4
         if: always()
