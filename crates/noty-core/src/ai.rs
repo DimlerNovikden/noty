@@ -8,7 +8,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::time::Duration;
 
+#[cfg(not(target_os = "android"))]
 const KEYCHAIN_SERVICE: &str = "noty";
+#[cfg(not(target_os = "android"))]
 const KEYCHAIN_USER: &str = "ai_api_key";
 const ENV_KEY: &str = "NOTY_AI_API_KEY";
 
@@ -28,6 +30,7 @@ pub struct AiConfigView {
     pub key_source: Option<String>,
 }
 
+#[cfg(not(target_os = "android"))]
 pub fn get_api_key() -> Option<String> {
     if let Ok(entry) = keyring::Entry::new(KEYCHAIN_SERVICE, KEYCHAIN_USER) {
         if let Ok(pw) = entry.get_password() {
@@ -39,26 +42,35 @@ pub fn get_api_key() -> Option<String> {
     std::env::var(ENV_KEY).ok().filter(|k| !k.trim().is_empty())
 }
 
+#[cfg(target_os = "android")]
+pub fn get_api_key() -> Option<String> {
+    std::env::var(ENV_KEY).ok().filter(|k| !k.trim().is_empty())
+}
+
+#[cfg(not(target_os = "android"))]
 pub fn key_source() -> Option<String> {
     if let Ok(entry) = keyring::Entry::new(KEYCHAIN_SERVICE, KEYCHAIN_USER) {
-        if entry
-            .get_password()
-            .map(|p| !p.trim().is_empty())
-            .unwrap_or(false)
-        {
+        if entry.get_password().map(|p| !p.trim().is_empty()).unwrap_or(false) {
             return Some("keychain".into());
         }
     }
-    if std::env::var(ENV_KEY)
-        .map(|k| !k.trim().is_empty())
-        .unwrap_or(false)
-    {
+    if std::env::var(ENV_KEY).map(|k| !k.trim().is_empty()).unwrap_or(false) {
         return Some("env".into());
     }
     None
 }
 
+#[cfg(target_os = "android")]
+pub fn key_source() -> Option<String> {
+    if std::env::var(ENV_KEY).map(|k| !k.trim().is_empty()).unwrap_or(false) {
+        Some("env".into())
+    } else {
+        None
+    }
+}
+
 /// Store or clear the API key in the OS keychain. Empty/None clears the stored key.
+#[cfg(not(target_os = "android"))]
 pub fn set_api_key(key: Option<&str>) -> Result<()> {
     let entry = keyring::Entry::new(KEYCHAIN_SERVICE, KEYCHAIN_USER)
         .map_err(|e| NotyError::Ai(format!("keychain недоступен: {e}")))?;
@@ -70,6 +82,17 @@ pub fn set_api_key(key: Option<&str>) -> Result<()> {
             Ok(()) => Ok(()),
             Err(_) => Ok(()),
         },
+    }
+}
+
+/// On Android the OS keychain bridge is not wired yet; keys come from NOTY_AI_API_KEY only.
+#[cfg(target_os = "android")]
+pub fn set_api_key(key: Option<&str>) -> Result<()> {
+    match key.map(|k| k.trim()).filter(|k| !k.is_empty()) {
+        Some(_) => Err(NotyError::Ai(
+            "на Android ключ задаётся через переменную окружения NOTY_AI_API_KEY (системное хранилище ключей пока не подключено)".into(),
+        )),
+        None => Ok(()),
     }
 }
 

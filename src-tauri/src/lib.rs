@@ -709,6 +709,7 @@ fn start_watcher(app: AppHandle, root: PathBuf) -> Option<WatcherHandle> {
     Some(WatcherHandle { _watcher: watcher })
 }
 
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())

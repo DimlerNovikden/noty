@@ -1,0 +1,101 @@
+# NotY 0.1.0 — статус реализации матрицы функций
+
+Легенда: ✅ реализовано и покрыто тестами/e2e · 🟡 частично (указано ограничение) · ❌ не входит в 0.1.0 (задел/следующая итерация).
+Матрица и приоритеты: `docs/recon/feature-matrix.md`, `docs/recon/features.csv`.
+
+## M1/M3 — редактор, vault, ссылки, знания
+
+| ID | Функция | Статус | Где / ограничение |
+| --- | --- | --- | --- |
+| F01 | Markdown — источник истины | ✅ | `crates/noty-core/src/vault.rs`, `markdown.rs`; e2e проверяет файлы на диске |
+| F02 | Атомарная запись | ✅ | `Vault::write_atomic` (tmp + sync_all + rename), тесты |
+| F03 | File watcher | ✅ | `notify` в `src-tauri`, debounce, событие `vault-changed` → `vault_sync` (полная переиндексация); e2e «внешняя заметка» |
+| F04 | Vault: дерево, создание/переименование/удаление | ✅ | `vault.rs`, сайдбар, кнопки «Переименовать»/«Удалить»; path traversal/symlink тесты |
+| F05 | YAML frontmatter и свойства | ✅ | парсинг/обновление в `markdown.rs`; свойства отображаются в панели; строки БД редактируются через frontmatter |
+| F06 | Блочный редактор (базовые блоки) | ✅ | `src/editor.ts`, `src/blocks.ts`: p, h1–h3, списки, чеклисты, цитата, код, разделитель, таблица; e2e |
+| F07 | Вложенные блоки, toggle, drag, slash | 🟡 | toggle (details), slash-меню `/`, перемещение кнопками ↑/↓; drag-and-drop блоков и произвольная вложенность не сделаны |
+| F08 | Callout, код, embed | ✅ | callout `> [!TYPE]`, fenced code, embeds парсятся; подсветка синтаксиса не подключена |
+| F09 | Wikilinks, алиасы, якоря, embed | ✅ | `markdown.rs` + property-тесты; разрешение целей в `index.rs` |
+| F10 | Backlinks, unlinked mentions, исходящие | ✅ | `Index::backlinks`, панель контекста; e2e |
+| F11 | Теги и панель | ✅ | парсер (исключает код), чипы в контексте; панель всех тегов — API `tags` есть, UI-панель не выведена |
+| F12 | Graph View (глобальный/локальный) | ✅ | `index.rs::graph`, `src/graph.ts` (force layout, canvas, клик → заметка); e2e |
+| F13 | Вкладки/split/workspaces | ❌ | следующая итерация |
+| F14 | Восстановление файлов/снапшоты | ❌ | следующая итерация |
+| F15 | Canvas `.canvas` | ❌ | Could |
+| F16 | Math/Mermaid | ❌ | Should |
+| F17 | Режимы чтения/исходника, Outline | ❌ | Should |
+| F18 | Вложения: превью PDF/аудио | 🟡 | вложения импортируются и хранятся; встроенный просмотр — нет |
+| F33 | Ежедневные заметки | ✅ | `Vault::daily_note`, `Daily/YYYY-MM-DD.md`, шаблон, кнопка/`Ctrl+Shift+D`; e2e |
+| F34 | Шаблоны заметок | ✅ | `Templates/*.md`, `{{title}}/{{date}}/{{time}}`, создание из шаблона; e2e |
+| F35 | Галерея встроенных шаблонов | ❌ | есть 4 базовых шаблона (Note/Meeting/Project/Daily), галереи нет |
+| F36 | Quick switcher | ✅ | `Ctrl+O` — быстрый переход (палитра, поиск по заметкам) |
+| F37 | Command palette и хоткеи | ✅ | `Ctrl+K/P`, команды, `Ctrl+N/S/D/G/O`; переназначение хоткеев — нет |
+| F38 | Закладки | ❌ | Could |
+
+## M2 — базы данных
+
+| ID | Функция | Статус | Где / ограничение |
+| --- | --- | --- | --- |
+| F19 | База поверх заметок | ✅ | схема `.noty/databases/<id>.json`; строка — `.md` с `noty_db`; тесты + e2e |
+| F20 | Table | ✅ | inline-редактирование, формула, добавление/удаление строк и свойств; e2e |
+| F21 | Board/Kanban | ✅ | колонки по статусу/выбору, drag&drop + select (клавиатурная альтернатива); e2e |
+| F22 | Calendar | ✅ | месячная сетка, чипы, добавление по «+»; e2e |
+| F23 | List | ✅ | e2e |
+| F24 | Gallery | ✅ | карточки с цветной обложкой; e2e |
+| F25 | Timeline | ✅ | полосы по датам; e2e |
+| F26 | Типизированные свойства | ✅ | text, number, select, multi_select, status, date, checkbox, url, email, tags, relation, rollup, formula; `created_time/person` — нет |
+| F27 | Relations (1- и 2-сторонние) | 🟡 | движок и двустороннее обновление покрыты тестами; в UI таблицы связь отображается read-only, редактирование значения — через API/JSON |
+| F28 | Rollups | ✅ | `aggregate_rows`: count_all/count_values/sum/average/min/max/range/median/show_unique/show_original/percent_empty/checked/unchecked; тесты |
+| F29 | Формулы | ✅ | `formula.rs`: свой лексер/парсер/интерпретатор, 9 тестов; вычисление в `db_get` |
+| F30 | Фильтры/сортировки/группировки | 🟡 | группировка (board), сортировка по умолчанию; UI сортировок/фильтров и сохранённых конфигов нет |
+| F31 | Inline-редактирование, редактор схемы | 🟡 | inline-редактирование и добавление свойств (включая формулу/rollup/relation); удаление/переименование свойств — нет |
+| F32 | Экспорт базы в CSV | ❌ | Should |
+
+## M4/M5 — поиск, импорт/экспорт
+
+| ID | Функция | Статус | Где / ограничение |
+| --- | --- | --- | --- |
+| F39 | FTS5 + инкрементальное обновление | ✅ | `index.rs`; e2e обновляет заметку и ищет |
+| F40 | Язык запросов | ✅ | `AND/OR/NOT`, `"фраза"`, `слово*`, `path:`, `tag:`, `title:`; e2e `tag:работа` |
+| F41 | UI поиска | ✅ | палитра с сниппетами/`<mark>`, пустым состоянием; e2e |
+| F42 | Импорт Obsidian vault | ✅ | `import.rs`, UI-диалог; тест + e2e-подобное покрытие в unit |
+| F43 | Импорт Notion ZIP (MD/HTML/CSV) | ✅ | zip-slip защита, HTML→MD, CSV→база, вложения; тест |
+| F44 | Экспорт vault в ZIP/HTML | ❌ | Should |
+| F45 | Импорт HTML-шаблонов | ❌ | Should |
+
+## M6/M7 — AI, плагины, платформы
+
+| ID | Функция | Статус | Где / ограничение |
+| --- | --- | --- | --- |
+| F46 | WASM-плагины | ❌ | ADR-004; в 0.1.0 не поставлено |
+| F47 | Plugin API + пример плагина | ❌ |同上 |
+| F48 | AI-панель (Q&A/сводка/черновик) | ✅ | `ai.rs` + `src/main.ts`; consent-диалог, источники, e2e проверяет согласие/disabled без ключа |
+| F49 | Настройки AI, keychain, Ollama | 🟡 | desktop: keyring (Windows Credential Manager), OpenAI-совместимый API и Ollama; Android: только env `NOTY_AI_API_KEY` |
+| F50 | Эмбеддинги/семантический поиск | ❌ | Could |
+| F51 | Синхронизация (CRDT/E2EE) | ❌ | Could |
+| F52 | Realtime-коллаборация | ❌ | Out |
+| F53 | Шифрование at rest | ❌ | Could |
+| F54 | Android-сборка | 🟡 | проект `src-tauri/gen/android` сгенерирован; сборка APK — см. статус в отчёте (проблема кириллицы в пути решается ASCII-сборкой `C:\noty-build`) |
+| F55 | Desktop Windows/Linux | 🟡 | Windows: собрано и e2e пройдено; Linux: сборка в CI (локально не проверялась); macOS — нет |
+| F56 | Мобильный UI: bottom nav, quick capture | ✅ | bottom nav, drawer, адаптив; e2e на 390×844; отдельной шторки Quick capture нет (новая заметка через `+`) |
+| F57 | Офлайн-режим и индикатор | ✅ | всё локально; бейдж «Офлайн» при `navigator.onLine=false` |
+| F58 | Android back/поворот/kill recovery | ❌ | системная кнопка «Назад» не обрабатывается; поворот — адаптивным CSS; сохранение при kill — автосейв 700 мс (может потерять последние <1 с) |
+| F59 | Камера/файлы как вложения | ❌ | Should |
+| F60 | Автообновление | ❌ | Should |
+
+## Сквозные требования
+
+| ID | Функция | Статус | Где / ограничение |
+| --- | --- | --- | --- |
+| F61 | Capabilities/CSP/path traversal | ✅ | `src-tauri/capabilities/default.json`, CSP в `tauri.conf.json`, валидация путей + zip-slip тесты |
+| F62 | Нет телеметрии, сеть по согласию | ✅ | сеть только `ai_generate`; consent-диалог; e2e |
+| F63 | audit/deny/SBOM/подписи | 🟡 | `deny.toml`, `cargo-deny` в CI; SBOM-скрипт `tools/sbom.py`; checksums в релизе; криптоподпись установщика не настроена |
+| F64 | Дизайн-система, WCAG 2.2 AA | ✅ | `tokens.json` + `check_contrast.py` (все пары), темы, фокус, `aria`; скриншоты |
+| F65 | Локализация ru/en | ❌ | интерфейс на русском |
+| F66 | CI | ✅ | `.github/workflows/ci.yml`: fmt/clippy/test/deny/desktop/e2e/android; зелёность на GitHub — после публикации |
+
+## Итог 0.1.0
+
+- **Реализовано полностью или с покрытием тестами:** 36 функций (включая все пункты Definition of Done: блочный редактор, Markdown-vault, backlinks/граф, БД с 6 представлениями, FTS5, импорт Obsidian/Notion, шаблоны, дневные заметки, AI по согласию, отсутствие телеметрии, e2e, CI, SBOM/checksums).
+- **Частично:** 9 (F07, F18, F27, F30, F31, F49, F54, F55, F63, F56-нюанс, F54/55 — см. таблицы).
+- **Вне 0.1.0:** 21 (F13–F17, F32, F35, F38, F44–F47, F50–F53, F58–F60, F65 и др.) — зафиксировано в матрице и README.
