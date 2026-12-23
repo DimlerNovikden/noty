@@ -121,8 +121,16 @@ function toggleTheme(): void {
   applyTheme(cur === "dark" ? "light" : "dark");
 }
 
-function updateOnline(): void {
-  statusOffline.classList.toggle("hidden", navigator.onLine);
+async function updateOnline(): Promise<void> {
+  let online = navigator.onLine;
+  try {
+    // On Android WebView navigator.onLine can stay true in airplane mode; the native check is authoritative.
+    const native = await api.networkOnline();
+    if (typeof native === "boolean") online = native;
+  } catch {
+    /* plain browser / command unavailable: fall back to navigator.onLine */
+  }
+  statusOffline.classList.toggle("hidden", online);
 }
 
 function modalShell(titleText: string, className = ""): { modal: HTMLElement; body: HTMLElement; close: () => void } {
@@ -1339,7 +1347,8 @@ function openMoreMenu(): void {
 
 async function init(): Promise<void> {
   applyTheme(localStorage.getItem("noty:theme") ?? "system");
-  updateOnline();
+  void updateOnline();
+  window.setInterval(() => void updateOnline(), 3000);
   bindEvents();
   try {
     appInfo = await api.appInfo();

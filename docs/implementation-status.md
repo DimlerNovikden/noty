@@ -75,7 +75,7 @@
 | F51 | Синхронизация (CRDT/E2EE) | ❌ | Could |
 | F52 | Realtime-коллаборация | ❌ | Out |
 | F53 | Шифрование at rest | ❌ | Could |
-| F54 | Android-сборка | ✅/🟡 | APK собран (30 МБ, debug-подпись) и **проверен на реальном устройстве realme RMX3085 (Android 13, arm64)**: установка, запуск, демо-хранилище, редактор, создание заметки, поиск, граф, 6 представлений базы, ландшафт, kill/restart-персистентность — **9/10 шагов Android e2e** (`tests/e2e/android.mjs`, WebView CDP). 10-й шаг (авиарежим/индикатор офлайна) упал из-за CSS-бага (бейдж был внутри `display:none` statusbar) — исправлено, но не перепроверено: устройство отключилось от USB. Сборка из ASCII-копии `C:\noty-build` (кириллица в пути ломает NDK lld); в релизе v0.1.1 — исправленный APK |
+| F54 | Android-сборка | ✅ | APK собран (30 МБ, debug-подпись) и **проверен на реальном устройстве realme RMX3085 (Android 13, arm64)**: установка, запуск, демо-хранилище, редактор, создание заметки, поиск, граф, 6 представлений базы, офлайн-режим (авиарежим: бейдж + локальная работа), ландшафт, kill/restart-персистентность — **10/10 шагов Android e2e** (`tests/e2e/android.mjs`, WebView CDP). Детали: safe-area topbar; `ACCESS_NETWORK_STATE` + JNI `ConnectivityManager`/`Settings.Global.AIRPLANE_MODE_ON` для индикатора офлайна (`network_online`), т.к. `navigator.onLine` в Android WebView остаётся `true` в авиарежиме. Сборка из ASCII-копии `C:\noty-build`; в релизе v0.1.2 — финальный APK |
 | F55 | Desktop Windows/Linux | 🟡 | Windows: release-сборка (NSIS 2.66 МБ, MSI 3.5 МБ, exe 6.8 МБ), e2e 19/19; Linux: сборка в CI; macOS — нет |
 | F56 | Мобильный UI: bottom nav, quick capture | ✅ | bottom nav, drawer, адаптив; e2e на 390×844; отдельной шторки Quick capture нет (новая заметка через `+`) |
 | F57 | Офлайн-режим и индикатор | ✅ | всё локально; бейдж «Офлайн» при `navigator.onLine=false` |
@@ -94,7 +94,12 @@
 | F65 | Локализация ru/en | ❌ | интерфейс на русском |
 | F66 | CI | ✅ | `.github/workflows/ci.yml`: fmt/clippy/test/deny/desktop/e2e/android; зелёность на GitHub — после публикации |
 
-## Публикация v0.1.1 (актуальный релиз)
+## Публикация v0.1.2 (актуальный релиз)
+
+- Релиз: https://github.com/DimlerNovikden/noty/releases/tag/v0.1.2 — Android: нативный детектор офлайна (`network_online` через JNI + `ACCESS_NETWORK_STATE`), проверено 10/10 шагов Android e2e на realme RMX3085, включая авиарежим; обновлённый APK и `SHA256SUMS.txt`. Windows-бинарники без изменений (от v0.1.0).
+- Android e2e: `adb forward tcp:9225 localabstract:webview_devtools_remote_$(adb shell pidof app.noty.desktop)` → `node tests/e2e/android.mjs`.
+
+## Публикация v0.1.1
 
 - Релиз: https://github.com/DimlerNovikden/noty/releases/tag/v0.1.1 — Android-фиксы (safe-area topbar, мобильный offline-бейдж, сид демо-хранилища, landscape/клавиатура в e2e), обновлённый APK (`SHA256 60ae6f7d…`) и `SHA256SUMS.txt`; 6 ассетов, latest.
 - Android e2e: `tests/e2e/android.mjs` (adb forward WebView DevTools → Playwright CDP), 9/10 шагов на realme RMX3085; offline-шаг перепроверить при повторном подключении устройства (команда: `adb shell cmd connectivity airplane-mode enable/disable`, ожидается видимый бейдж `#status-offline`).

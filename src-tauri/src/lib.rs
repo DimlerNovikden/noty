@@ -604,6 +604,84 @@ fn ai_generate(
     Ok(AiAnswer { answer, sources })
 }
 
+/// Android WebView's `navigator.onLine` stays true in airplane mode, so ask ConnectivityManager natively.
+/// Returns None on desktop (the frontend falls back to navigator.onLine).
+#[tauri::command]
+fn network_online() -> Option<bool> {
+    #[cfg(target_os = "android")]
+    {
+        android_network_online()
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        None
+    }
+}
+
+#[cfg(target_os = "android")]
+fn android_network_online() -> Option<bool> {
+    use jni::objects::{JObject, JValue};
+    use jni::JavaVM;
+    let ctx = ndk_context::android_context();
+    let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) }.ok()?;
+    let mut env = vm.attach_current_thread().ok()?;
+    let result = (|| -> Option<bool> {
+        let context = unsafe { JObject::from_raw(ctx.context().cast()) };
+        // Airplane mode is authoritative: a stale VPN network can still look "active" to ConnectivityManager.
+        let resolver = env.call_method(&context, "getContentResolver", "()Landroid/content/ContentResolver;", &[]).ok()?.l().ok()?;
+        let key = JObject::from(env.new_string("airplane_mode_on").ok()?);
+        let global_cls = env.find_class("android/provider/Settings$Global").ok()?;
+        let airplane = env
+            .call_static_method(
+                global_cls,
+                "getInt",
+                "(Landroid/content/ContentResolver;Ljava/lang/String;I)I",
+                &[JValue::Object(&resolver), JValue::Object(&key), JValue::Int(0)],
+            )
+            .ok()?
+            .i()
+            .ok()?;
+        if airplane != 0 {
+            return Some(false);
+        }
+        let service = JObject::from(env.new_string("connectivity").ok()?);
+        let cm = env
+            .call_method(&context, "getSystemService", "(Ljava/lang/String;)Ljava/lang/Object;", &[JValue::Object(&service)])
+            .ok()?
+            .l()
+            .ok()?;
+        if cm.is_null() {
+            return None;
+        }
+        let network = env.call_method(&cm, "getActiveNetwork", "()Landroid/net/Network;", &[]).ok()?.l().ok()?;
+        if network.is_null() {
+            return Some(false);
+        }
+        let caps = env
+            .call_method(
+                &cm,
+                "getNetworkCapabilities",
+                "(Landroid/net/Network;)Landroid/net/NetworkCapabilities;",
+                &[JValue::Object(&network)],
+            )
+            .ok()?
+            .l()
+            .ok()?;
+        if caps.is_null() {
+            return Some(false);
+        }
+        // android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET == 12
+        let has_internet = env.call_method(&caps, "hasCapability", "(I)Z", &[JValue::Int(12)]).ok()?.z().ok()?;
+        Some(has_internet)
+    })();
+    // Never leave a pending Java exception on the IPC thread (it would crash the JVM).
+    if env.exception_check().unwrap_or(false) {
+        let _ = env.exception_clear();
+        return None;
+    }
+    result
+}
+
 #[tauri::command]
 fn default_vault() -> Option<String> {
     std::env::var("NOTY_VAULT")
@@ -751,6 +829,7 @@ pub fn run() {
             ai_context,
             ai_generate,
             app_info,
+            network_online,
             default_vault,
             vault_open_demo,
         ])

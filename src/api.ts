@@ -238,6 +238,7 @@ export const api = {
   aiGenerate: (mode: string, prompt: string, notePath: string | null) =>
     invoke<AiAnswer>("ai_generate", { mode, prompt, notePath }),
   appInfo: () => invoke<AppInfo>("app_info"),
+  networkOnline: () => invoke<boolean | null>("network_online"),
   defaultVault: () => invoke<string | null>("default_vault"),
   vaultOpenDemo: () => invoke<VaultInfo>("vault_open_demo"),
 };
