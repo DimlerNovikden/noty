@@ -2,7 +2,11 @@
 [advisories]
 db-path = "~/.cargo/advisory-db"
 db-urls = ["https://github.com/rustsec/advisory-db"]
-ignore = []
+ignore = [
+    # chrono 0.4.46 is flagged "unmaintained" (no known vulnerability). It is used for local dates only;
+    # migration to `time` is tracked for 0.2. Do not add new chrono APIs meanwhile.
+    { id = "RUSTSEC-2026-0543", reason = "chrono has no known vulnerability; migration to `time` planned for 0.2" },
+]
 
 [licenses]
 allow = [

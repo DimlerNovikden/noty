@@ -628,7 +628,16 @@ fn android_network_online() -> Option<bool> {
     let result = (|| -> Option<bool> {
         let context = unsafe { JObject::from_raw(ctx.context().cast()) };
         // Airplane mode is authoritative: a stale VPN network can still look "active" to ConnectivityManager.
-        let resolver = env.call_method(&context, "getContentResolver", "()Landroid/content/ContentResolver;", &[]).ok()?.l().ok()?;
+        let resolver = env
+            .call_method(
+                &context,
+                "getContentResolver",
+                "()Landroid/content/ContentResolver;",
+                &[],
+            )
+            .ok()?
+            .l()
+            .ok()?;
         let key = JObject::from(env.new_string("airplane_mode_on").ok()?);
         let global_cls = env.find_class("android/provider/Settings$Global").ok()?;
         let airplane = env
@@ -636,7 +645,11 @@ fn android_network_online() -> Option<bool> {
                 global_cls,
                 "getInt",
                 "(Landroid/content/ContentResolver;Ljava/lang/String;I)I",
-                &[JValue::Object(&resolver), JValue::Object(&key), JValue::Int(0)],
+                &[
+                    JValue::Object(&resolver),
+                    JValue::Object(&key),
+                    JValue::Int(0),
+                ],
             )
             .ok()?
             .i()
@@ -646,14 +659,23 @@ fn android_network_online() -> Option<bool> {
         }
         let service = JObject::from(env.new_string("connectivity").ok()?);
         let cm = env
-            .call_method(&context, "getSystemService", "(Ljava/lang/String;)Ljava/lang/Object;", &[JValue::Object(&service)])
+            .call_method(
+                &context,
+                "getSystemService",
+                "(Ljava/lang/String;)Ljava/lang/Object;",
+                &[JValue::Object(&service)],
+            )
             .ok()?
             .l()
             .ok()?;
         if cm.is_null() {
             return None;
         }
-        let network = env.call_method(&cm, "getActiveNetwork", "()Landroid/net/Network;", &[]).ok()?.l().ok()?;
+        let network = env
+            .call_method(&cm, "getActiveNetwork", "()Landroid/net/Network;", &[])
+            .ok()?
+            .l()
+            .ok()?;
         if network.is_null() {
             return Some(false);
         }
@@ -671,7 +693,11 @@ fn android_network_online() -> Option<bool> {
             return Some(false);
         }
         // android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET == 12
-        let has_internet = env.call_method(&caps, "hasCapability", "(I)Z", &[JValue::Int(12)]).ok()?.z().ok()?;
+        let has_internet = env
+            .call_method(&caps, "hasCapability", "(I)Z", &[JValue::Int(12)])
+            .ok()?
+            .z()
+            .ok()?;
         Some(has_internet)
     })();
     // Never leave a pending Java exception on the IPC thread (it would crash the JVM).

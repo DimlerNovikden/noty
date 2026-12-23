@@ -50,11 +50,18 @@ pub fn get_api_key() -> Option<String> {
 #[cfg(not(target_os = "android"))]
 pub fn key_source() -> Option<String> {
     if let Ok(entry) = keyring::Entry::new(KEYCHAIN_SERVICE, KEYCHAIN_USER) {
-        if entry.get_password().map(|p| !p.trim().is_empty()).unwrap_or(false) {
+        if entry
+            .get_password()
+            .map(|p| !p.trim().is_empty())
+            .unwrap_or(false)
+        {
             return Some("keychain".into());
         }
     }
-    if std::env::var(ENV_KEY).map(|k| !k.trim().is_empty()).unwrap_or(false) {
+    if std::env::var(ENV_KEY)
+        .map(|k| !k.trim().is_empty())
+        .unwrap_or(false)
+    {
         return Some("env".into());
     }
     None
@@ -62,7 +69,10 @@ pub fn key_source() -> Option<String> {
 
 #[cfg(target_os = "android")]
 pub fn key_source() -> Option<String> {
-    if std::env::var(ENV_KEY).map(|k| !k.trim().is_empty()).unwrap_or(false) {
+    if std::env::var(ENV_KEY)
+        .map(|k| !k.trim().is_empty())
+        .unwrap_or(false)
+    {
         Some("env".into())
     } else {
         None

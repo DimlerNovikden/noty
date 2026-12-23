@@ -50,9 +50,10 @@ function killApp() {
   app = null;
 }
 
-async function waitForCdp(timeoutMs = 30000) {
+async function waitForCdp(timeoutMs = 30000, hasExited = () => false) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
+    if (hasExited()) return false;
     try {
       const res = await fetch(`http://127.0.0.1:${PORT}/json/version`);
       if (res.ok) return true;
@@ -67,19 +68,30 @@ let page = null;
 
 async function launch(vault) {
   pageErrors = [];
+  let diag = "";
+  let exitCode = null;
   app = spawn(EXE, [], {
     env: {
       ...process.env,
       NOTY_VAULT: vault,
       WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${PORT} --disable-features=msWebOOUI,msPdfOOUI`,
     },
-    stdio: "ignore",
+    stdio: ["ignore", "pipe", "pipe"],
   });
-  const ok = await waitForCdp();
-  assert.ok(ok, "CDP endpoint did not start");
+  app.stdout?.on("data", (d) => { if (diag.length < 6000) diag += d.toString(); });
+  app.stderr?.on("data", (d) => { if (diag.length < 6000) diag += d.toString(); });
+  app.on("exit", (code) => { exitCode = code; });
+  const ok = await waitForCdp(30000, () => exitCode !== null);
+  assert.ok(ok, `CDP endpoint did not start (exit=${exitCode}, exe=${EXE}, exists=${fs.existsSync(EXE)}); output: ${diag.slice(-1500)}`);
   browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`);
-  const pages = browser.contexts().flatMap((c) => c.pages());
-  page = pages.find((p) => p.url().includes("tauri.localhost") || p.url().startsWith("http://localhost")) || pages[0];
+  // The DevTools endpoint can answer before the WebView page is created (especially right after a restart).
+  page = null;
+  const pageDeadline = Date.now() + 20000;
+  while (!page && Date.now() < pageDeadline) {
+    const pages = browser.contexts().flatMap((c) => c.pages());
+    page = pages.find((p) => p.url().includes("tauri.localhost") || p.url().startsWith("http://localhost")) || pages[0] || null;
+    if (!page) await new Promise((r) => setTimeout(r, 300));
+  }
   assert.ok(page, "no webview page");
   page.on("pageerror", (e) => pageErrors.push(String(e)));
   page.on("console", (msg) => {

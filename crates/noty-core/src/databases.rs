@@ -373,10 +373,10 @@ pub fn validate_property(p: &PropertyDef) -> Result<()> {
             if p.formula
                 .as_ref()
                 .map(|f| f.expression.trim().is_empty())
-                .unwrap_or(true)
-            => {
-                return Err(NotyError::InvalidInput("formula требует expression".into()));
-            }
+                .unwrap_or(true) =>
+        {
+            return Err(NotyError::InvalidInput("formula требует expression".into()));
+        }
         _ => {}
     }
     Ok(())
