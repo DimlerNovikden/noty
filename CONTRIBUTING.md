@@ -25,7 +25,7 @@ npm run tauri dev             # запуск приложения в dev-реж�
 E2E (реальное Tauri-приложение через WebView2 CDP, Windows):
 
 ```bash
-npm run tauri build -- --debug --no-bundle
+npx tauri build --debug --no-bundle --config src-tauri/tauri.e2e.conf.json
 node tests/e2e/run.mjs
 ```
 

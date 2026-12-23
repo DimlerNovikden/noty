@@ -89,12 +89,19 @@
 | --- | --- | --- | --- |
 | F61 | Capabilities/CSP/path traversal | ✅ | `src-tauri/capabilities/default.json`, CSP в `tauri.conf.json`, валидация путей + zip-slip тесты |
 | F62 | Нет телеметрии, сеть по согласию | ✅ | сеть только `ai_generate`; consent-диалог; e2e |
-| F63 | audit/deny/SBOM/подписи | 🟡 | `deny.toml`, `cargo-deny` в CI; SBOM `docs/sbom.cdx.json` (CycloneDX 1.5, 468 компонентов); `SHA256SUMS.txt` в релизе v0.1.0; криптоподпись установщика не настроена; локальный `cargo audit` не запускался (в CI — cargo-deny advisories) |
+| F63 | audit/deny/SBOM/подписи | 🟡 | `deny.toml`, `cargo-deny` в CI — **success**; обновлены `rusqlite 0.44` (SQLite ≥3.54, закрыт CVE-2026-119375) и `zip 9.10.1` (закрыты RUSTSEC-2026-0367/0368/0369/0429/0545/0548); `chrono` RUSTSEC-2026-0543 (unmaintained) — явный ignore с обоснованием; SBOM `docs/sbom.cdx.json` (CycloneDX 1.5, 468 компонентов); `SHA256SUMS.txt` в релизе; криптоподпись установщика не настроена |
 | F64 | Дизайн-система, WCAG 2.2 AA | ✅ | `tokens.json` + `check_contrast.py` (все пары), темы, фокус, `aria`; скриншоты |
 | F65 | Локализация ru/en | ❌ | интерфейс на русском |
-| F66 | CI | ✅ | `.github/workflows/ci.yml`: fmt/clippy/test/deny/desktop/e2e/android; зелёность на GitHub — после публикации |
+| F66 | CI | ✅ | `.github/workflows/ci.yml`: Core (fmt/clippy/tests/контраст), cargo-deny, Desktop (Windows/Linux), E2E (Windows WebView2 CDP, e2e-config с `additionalBrowserArgs`), Android debug APK — **все 6 job'ов success** на run [51307596666](https://github.com/DimlerNovikden/noty/actions/runs/51307596666) |
 
-## Публикация v0.1.2 (актуальный релиз)
+## Публикация v0.1.3 (актуальный релиз)
+
+- Релиз: https://github.com/DimlerNovikden/noty/releases/tag/v0.1.3 — Windows-бинарники пересобраны с актуальными зависимостями (`rusqlite 0.44`, `zip 9.10.1`, закрыты advisories), обновлён SBOM и `SHA256SUMS.txt`; Android APK — без изменений с v0.1.2 (digest `04efe4c5…`).
+- Проверка установщика (Windows 10 Pro 19045): тихая установка NSIS (`/S`) → `%LOCALAPPDATA%\NotY\noty.exe`, запись в «Установка и удаление программ» (NotY 0.1.0); **установленный exe прошёл 19/19 desktop e2e**; удаление через `uninstall.exe /S` чистое (папка и запись реестра удалены).
+- CI run 51307596666: Core, cargo-deny, Desktop (Windows + Ubuntu), E2E (Windows WebView2 CDP), Android APK — success.
+- E2E на раннере: env `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` игнорировался, поэтому e2e-сборка передаёт `--remote-debugging-port=9223` через `src-tauri/tauri.e2e.conf.json` (`additionalBrowserArgs`).
+
+## Публикация v0.1.2
 
 - Релиз: https://github.com/DimlerNovikden/noty/releases/tag/v0.1.2 — Android: нативный детектор офлайна (`network_online` через JNI + `ACCESS_NETWORK_STATE`), проверено 10/10 шагов Android e2e на realme RMX3085, включая авиарежим; обновлённый APK и `SHA256SUMS.txt`. Windows-бинарники без изменений (от v0.1.0).
 - Android e2e: `adb forward tcp:9225 localabstract:webview_devtools_remote_$(adb shell pidof app.noty.desktop)` → `node tests/e2e/android.mjs`.

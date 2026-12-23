@@ -100,8 +100,8 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test -p noty-core                 # 56 тестов: парсер, vault, FTS5, граф, базы, формулы, импорт, AI
 python tools/design/check_contrast.py   # WCAG 2.2 AA для всех пар токенов
 npm run build                           # tsc --noEmit + vite build
-npm run tauri build -- --debug --no-bundle
-node tests/e2e/run.mjs                  # 19 e2e-шагов на реальном Tauri-приложении (Windows)
+npx tauri build --debug --no-bundle --config src-tauri/tauri.e2e.conf.json
+node tests/e2e/run.mjs                  # 19 e2e-шагов на реальном Tauri-приложении (Windows, WebView2 CDP)
 ```
 
 E2E сам создаёт временный vault, запускает `noty.exe`, подключается по CDP к WebView2, проверяет редактор, поиск, backlinks, граф, 6 представлений баз, AI-согласие, настройки, темы, мобильную раскладку, watcher и перезапуск. Скриншоты сохраняются в `docs/screenshots/`.
