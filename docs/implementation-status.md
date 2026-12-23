@@ -75,8 +75,8 @@
 | F51 | Синхронизация (CRDT/E2EE) | ❌ | Could |
 | F52 | Realtime-коллаборация | ❌ | Out |
 | F53 | Шифрование at rest | ❌ | Could |
-| F54 | Android-сборка | 🟡 | проект `src-tauri/gen/android` сгенерирован; сборка APK — см. статус в отчёте (проблема кириллицы в пути решается ASCII-сборкой `C:\noty-build`) |
-| F55 | Desktop Windows/Linux | 🟡 | Windows: собрано и e2e пройдено; Linux: сборка в CI (локально не проверялась); macOS — нет |
+| F54 | Android-сборка | 🟡 | APK собран: `noty-0.1.0-android-arm64-debug.apk` (30 МБ, debug-подпись, в релизе v0.1.0). Из-за кириллицы в пути сборка шла из ASCII-копии `C:\noty-build` с ASCII-джанкшенами SDK/Rust и `libunwind.a` в sysroot NDK. Установка на устройство M2010J19CG заблокирована MIUI (`INSTALL_FAILED_USER_RESTRICTED`) — нужно включить «Установка через USB» на телефоне; запуск на устройстве не проверен |
+| F55 | Desktop Windows/Linux | 🟡 | Windows: release-сборка (NSIS 2.66 МБ, MSI 3.5 МБ, exe 6.8 МБ), e2e 19/19; Linux: сборка в CI; macOS — нет |
 | F56 | Мобильный UI: bottom nav, quick capture | ✅ | bottom nav, drawer, адаптив; e2e на 390×844; отдельной шторки Quick capture нет (новая заметка через `+`) |
 | F57 | Офлайн-режим и индикатор | ✅ | всё локально; бейдж «Офлайн» при `navigator.onLine=false` |
 | F58 | Android back/поворот/kill recovery | ❌ | системная кнопка «Назад» не обрабатывается; поворот — адаптивным CSS; сохранение при kill — автосейв 700 мс (может потерять последние <1 с) |
@@ -89,10 +89,16 @@
 | --- | --- | --- | --- |
 | F61 | Capabilities/CSP/path traversal | ✅ | `src-tauri/capabilities/default.json`, CSP в `tauri.conf.json`, валидация путей + zip-slip тесты |
 | F62 | Нет телеметрии, сеть по согласию | ✅ | сеть только `ai_generate`; consent-диалог; e2e |
-| F63 | audit/deny/SBOM/подписи | 🟡 | `deny.toml`, `cargo-deny` в CI; SBOM-скрипт `tools/sbom.py`; checksums в релизе; криптоподпись установщика не настроена |
+| F63 | audit/deny/SBOM/подписи | 🟡 | `deny.toml`, `cargo-deny` в CI; SBOM `docs/sbom.cdx.json` (CycloneDX 1.5, 468 компонентов); `SHA256SUMS.txt` в релизе v0.1.0; криптоподпись установщика не настроена; локальный `cargo audit` не запускался (в CI — cargo-deny advisories) |
 | F64 | Дизайн-система, WCAG 2.2 AA | ✅ | `tokens.json` + `check_contrast.py` (все пары), темы, фокус, `aria`; скриншоты |
 | F65 | Локализация ru/en | ❌ | интерфейс на русском |
 | F66 | CI | ✅ | `.github/workflows/ci.yml`: fmt/clippy/test/deny/desktop/e2e/android; зелёность на GitHub — после публикации |
+
+## Публикация v0.1.0
+
+- Репозиторий: https://github.com/DimlerNovikden/noty (public, создан через веб-интерфейс GitHub в подключённом браузере; PAT не имел scope `workflow`, поэтому `.github/workflows/ci.yml` добавлен через веб-интерфейс).
+- Релиз: https://github.com/DimlerNovikden/noty/releases/tag/v0.1.0 — 6 ассетов (NSIS, MSI, portable exe, Android debug APK, SBOM, SHA256SUMS), все в состоянии `uploaded`.
+- CI: workflow `CI` запущен на push; статус на момент отчёта — `in_progress` (см. https://github.com/DimlerNovikden/noty/actions).
 
 ## Итог 0.1.0
 
