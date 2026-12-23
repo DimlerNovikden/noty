@@ -92,13 +92,13 @@
 | F63 | audit/deny/SBOM/подписи | 🟡 | `deny.toml`, `cargo-deny` в CI — **success**; обновлены `rusqlite 0.44` (SQLite ≥3.54, закрыт CVE-2026-119375) и `zip 9.10.1` (закрыты RUSTSEC-2026-0367/0368/0369/0429/0545/0548); `chrono` RUSTSEC-2026-0543 (unmaintained) — явный ignore с обоснованием; SBOM `docs/sbom.cdx.json` (CycloneDX 1.5, 468 компонентов); `SHA256SUMS.txt` в релизе; криптоподпись установщика не настроена |
 | F64 | Дизайн-система, WCAG 2.2 AA | ✅ | `tokens.json` + `check_contrast.py` (все пары), темы, фокус, `aria`; скриншоты |
 | F65 | Локализация ru/en | ❌ | интерфейс на русском |
-| F66 | CI | ✅ | `.github/workflows/ci.yml`: Core (fmt/clippy/tests/контраст), cargo-deny, Desktop (Windows/Linux), E2E (Windows WebView2 CDP, e2e-config с `additionalBrowserArgs`), Android debug APK — **все 6 job'ов success** на run [51307596666](https://github.com/DimlerNovikden/noty/actions/runs/51307596666) |
+| F66 | CI | ✅ | `.github/workflows/ci.yml`: Core (fmt/clippy/tests/контраст), cargo-deny, Desktop (Windows/Linux), E2E (Windows WebView2 CDP, e2e-config с `additionalBrowserArgs`), Android debug APK — **все 6 job'ов success** на run [51309804214](https://github.com/DimlerNovikden/noty/actions/runs/51309804214) |
 
 ## Публикация v0.1.3 (актуальный релиз)
 
 - Релиз: https://github.com/DimlerNovikden/noty/releases/tag/v0.1.3 — Windows-бинарники пересобраны с актуальными зависимостями (`rusqlite 0.44`, `zip 9.10.1`, закрыты advisories), обновлён SBOM и `SHA256SUMS.txt`; Android APK — без изменений с v0.1.2 (digest `04efe4c5…`).
 - Проверка установщика (Windows 10 Pro 19045): тихая установка NSIS (`/S`) → `%LOCALAPPDATA%\NotY\noty.exe`, запись в «Установка и удаление программ» (NotY 0.1.0); **установленный exe прошёл 19/19 desktop e2e**; удаление через `uninstall.exe /S` чистое (папка и запись реестра удалены).
-- CI run 51307596666: Core, cargo-deny, Desktop (Windows + Ubuntu), E2E (Windows WebView2 CDP), Android APK — success.
+- CI run 51309804214 (main, dfb30bd): Core, cargo-deny, Desktop (Windows + Ubuntu), E2E (Windows WebView2 CDP), Android APK — все 6 job'ов success (https://github.com/DimlerNovikden/noty/actions/runs/51309804214).
 - E2E на раннере: env `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` игнорировался, поэтому e2e-сборка передаёт `--remote-debugging-port=9223` через `src-tauri/tauri.e2e.conf.json` (`additionalBrowserArgs`).
 
 ## Публикация v0.1.2
