@@ -74,7 +74,7 @@ async function launch(vault) {
     env: {
       ...process.env,
       NOTY_VAULT: vault,
-      WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${PORT} --disable-features=msWebOOUI,msPdfOOUI`,
+      WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${PORT}`,
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -82,7 +82,13 @@ async function launch(vault) {
   app.stderr?.on("data", (d) => { if (diag.length < 6000) diag += d.toString(); });
   app.on("exit", (code) => { exitCode = code; });
   const ok = await waitForCdp(30000, () => exitCode !== null);
-  assert.ok(ok, `CDP endpoint did not start (exit=${exitCode}, exe=${EXE}, exists=${fs.existsSync(EXE)}); output: ${diag.slice(-1500)}`);
+  if (!ok) {
+    const runtimePaths = ["C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application", "C:\\Program Files\\Microsoft\\EdgeWebView\\Application"];
+    const runtime = runtimePaths.map((p) => `${p}:${fs.existsSync(p)}`).join(";");
+    const tl = spawnSync("tasklist", ["/FI", `PID eq ${app.pid}`, "/FO", "CSV", "/NH"], { encoding: "utf8" }).stdout?.trim() ?? "";
+    const title = spawnSync("powershell", ["-NoProfile", "-Command", `(Get-Process -Id ${app.pid} -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty MainWindowTitle)`], { encoding: "utf8" }).stdout?.trim() ?? "";
+    assert.fail(`CDP endpoint did not start (exit=${exitCode}, pid=${app.pid}, exe=${EXE}, exists=${fs.existsSync(EXE)}); webview2=[${runtime}]; tasklist=[${tl}]; window=[${title}]; output=[${diag.slice(-1200)}]`);
+  }
   browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`);
   // The DevTools endpoint can answer before the WebView page is created (especially right after a restart).
   page = null;
