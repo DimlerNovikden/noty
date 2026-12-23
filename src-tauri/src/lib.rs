@@ -622,8 +622,9 @@ fn vault_open_demo(state: State<'_, AppState>, app: AppHandle) -> CmdResult<Vaul
     let vault = Vault::open(&dir).map_err(err)?;
     vault.seed_defaults().map_err(err)?;
     let mut index = Index::open(&vault.root().join(".noty").join("index.db")).map_err(err)?;
-    let stats = index.reindex_vault(&vault).map_err(err)?;
-    if stats.notes == 0 {
+    index.reindex_vault(&vault).map_err(err)?;
+    // Templates are seeded before this point, so check for the demo marker note instead of notes == 0.
+    if !vault.root().join("Добро пожаловать.md").exists() {
         let _ = vault.write_atomic(
             "Добро пожаловать.md",
             "# Добро пожаловать в NotY\n\nЭто демо-хранилище. Попробуйте:\n\n- открыть [[Проект запуска]]\n- посмотреть #демо теги\n- нажать «Граф связей» слева\n- открыть базу «Задачи» и переключить представления\n\n> [!TIP] Всё хранится в обычных Markdown-файлах\n> Папку можно открыть в любом редакторе.\n",

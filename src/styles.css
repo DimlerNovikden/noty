@@ -128,8 +128,8 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  height: 52px;
-  padding: 0 14px;
+  min-height: calc(52px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 14px 0;
   background: var(--noty-bg-surface);
   border-bottom: 1px solid var(--noty-border);
   flex-shrink: 0;
@@ -1527,11 +1527,17 @@ input[type="checkbox"] {
   .menu-toggle {
     display: inline-grid;
   }
+  .topbar {
+    justify-content: flex-start;
+  }
+  .topbar-actions {
+    display: none;
+  }
   .sidebar {
     position: fixed;
     z-index: 300;
-    top: 52px;
-    bottom: 56px;
+    top: calc(52px + env(safe-area-inset-top, 0px));
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
     left: 0;
     transform: translateX(-102%);
     transition: transform 180ms ease;
@@ -1567,8 +1573,31 @@ input[type="checkbox"] {
   .bottom-nav-btn.active {
     color: var(--noty-accent-text);
   }
+  /* The status bar is hidden on mobile, but the offline pill must stay visible as a floating badge. */
   .statusbar {
+    display: flex;
+    position: fixed;
+    top: calc(56px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 320;
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .statusbar .status-item:not(#status-offline),
+  .statusbar .status-spacer {
     display: none;
+  }
+  #status-offline {
+    display: inline-flex;
+    align-items: center;
+    max-width: 92vw;
+    box-shadow: var(--noty-shadow-sm);
   }
   #app {
     padding-bottom: calc(56px + env(safe-area-inset-bottom));
