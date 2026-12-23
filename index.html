@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>NotY</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-menu" class="icon-btn menu-toggle" aria-label="Открыть навигацию" title="Навигация">☰</button>
+          <div class="brand" aria-label="NotY"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name">NotY</span></div>
+          <button id="btn-open-vault" class="btn btn-ghost btn-sm vault-switch" title="Открыть другую папку-хранилище">
+            <span class="vault-label">Хранилище:</span> <span id="vault-name">не открыто</span>
+          </button>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-search" class="btn btn-secondary btn-sm" title="Поиск и команды (Ctrl+K)">Поиск <kbd>Ctrl K</kbd></button>
+          <button id="btn-daily" class="btn btn-ghost btn-sm" title="Дневная заметка (Ctrl+Shift+D)">Дневник</button>
+          <button id="btn-new-note" class="btn btn-ghost btn-sm" title="Новая заметка (Ctrl+N)">+ Заметка</button>
+          <button id="btn-ai" class="btn btn-ghost btn-sm" title="AI-ассистент">AI</button>
+          <button id="btn-theme" class="icon-btn" aria-label="Переключить тему" title="Тема">◐</button>
+          <button id="btn-settings" class="icon-btn" aria-label="Настройки" title="Настройки">⚙</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside id="sidebar" class="sidebar" aria-label="Навигация">
+          <div class="sidebar-section">
+            <div class="section-head">
+              <h2>Заметки</h2>
+              <button id="btn-sidebar-new" class="icon-btn" title="Новая заметка" aria-label="Новая заметка">+</button>
+            </div>
+            <div id="file-tree" class="file-tree"></div>
+          </div>
+          <div class="sidebar-section">
+            <div class="section-head">
+              <h2>Базы данных</h2>
+              <button id="btn-new-db" class="icon-btn" title="Новая база данных" aria-label="Новая база данных">+</button>
+            </div>
+            <div id="db-list" class="db-list-nav"></div>
+          </div>
+          <div class="sidebar-section">
+            <div class="section-head"><h2>Шаблоны</h2></div>
+            <div id="template-list" class="template-list"></div>
+          </div>
+          <div class="sidebar-section sidebar-tools">
+            <button id="btn-graph" class="btn btn-ghost btn-sm">Граф связей</button>
+            <button id="btn-import" class="btn btn-ghost btn-sm">Импорт</button>
+          </div>
+        </aside>
+
+        <main id="main" class="main" tabindex="-1">
+          <section id="welcome-view" class="welcome">
+            <div class="welcome-card">
+              <h1>NotY</h1>
+              <p class="welcome-lead">Локальные заметки, базы данных и граф связей. Markdown — источник истины, всё работает офлайн.</p>
+              <div class="welcome-actions">
+                <button id="btn-welcome-open" class="btn btn-primary">Открыть папку-хранилище</button>
+                <button id="btn-welcome-demo" class="btn btn-secondary">Создать демо-хранилище</button>
+              </div>
+              <ul class="welcome-points">
+                <li>Файлы <code>.md</code> с YAML frontmatter, wikilinks и тегами</li>
+                <li>Поиск FTS5, обратные ссылки, граф, шаблоны и дневные заметки</li>
+                <li>Базы данных: таблица, доска, календарь, список, галерея, таймлайн</li>
+                <li>Никакой телеметрии; сеть — только по вашему явному согласию (AI)</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="note-view" class="note-view hidden" aria-label="Заметка">
+            <div class="note-header">
+              <div class="note-heading">
+                <div id="note-title" class="note-title"></div>
+                <div id="note-path" class="note-path"></div>
+              </div>
+              <div class="note-actions">
+                <button id="btn-local-graph" class="btn btn-ghost btn-sm">Локальный граф</button>
+                <button id="btn-rename-note" class="btn btn-ghost btn-sm">Переименовать</button>
+                <button id="btn-delete-note" class="btn btn-ghost btn-sm danger-text">Удалить</button>
+              </div>
+            </div>
+            <div id="editor-root" class="editor-root"></div>
+          </section>
+
+          <section id="db-view" class="db-view hidden" aria-label="База данных"></section>
+
+          <section id="graph-view" class="graph-view hidden" aria-label="Граф связей">
+            <div class="graph-toolbar">
+              <h2>Граф связей</h2>
+              <div class="graph-toolbar-actions">
+                <button id="btn-graph-all" class="btn btn-secondary btn-sm">Весь граф</button>
+                <button id="btn-graph-local" class="btn btn-ghost btn-sm">Локальный (текущая заметка)</button>
+              </div>
+            </div>
+            <div id="graph-root" class="graph-root"></div>
+          </section>
+        </main>
+
+        <aside id="context-panel" class="context-panel" aria-label="Контекст заметки">
+          <div class="context-section">
+            <h2>Свойства</h2>
+            <div id="properties-list" class="properties-list"></div>
+          </div>
+          <div class="context-section">
+            <h2>Обратные ссылки <span id="backlinks-count" class="count-badge">0</span></h2>
+            <div id="backlinks-list" class="link-list"></div>
+            <h3>Упоминания без ссылки</h3>
+            <div id="unlinked-list" class="link-list"></div>
+          </div>
+          <div class="context-section">
+            <h2>Исходящие ссылки</h2>
+            <div id="outgoing-list" class="link-list"></div>
+          </div>
+          <div class="context-section">
+            <h2>Теги</h2>
+            <div id="note-tags" class="chip-row"></div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="statusbar">
+        <span id="status-vault" class="status-item">Хранилище не открыто</span>
+        <span id="status-save" class="status-item" role="status" aria-live="polite"></span>
+        <span class="status-spacer"></span>
+        <span id="status-offline" class="status-item offline-badge hidden">Офлайн — всё сохраняется локально</span>
+        <span id="status-counts" class="status-item"></span>
+      </footer>
+
+      <nav class="bottom-nav" aria-label="Мобильная навигация">
+        <button type="button" data-mobile="files" class="bottom-nav-btn">Файлы</button>
+        <button type="button" data-mobile="search" class="bottom-nav-btn">Поиск</button>
+        <button type="button" data-mobile="daily" class="bottom-nav-btn">Дневник</button>
+        <button type="button" data-mobile="ai" class="bottom-nav-btn">AI</button>
+        <button type="button" data-mobile="more" class="bottom-nav-btn">Ещё</button>
+      </nav>
+    </div>
+
+    <div id="overlay-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

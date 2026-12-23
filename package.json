@@ -1,0 +1,25 @@
+{
+  "name": "noty",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "NotY — local-first Markdown notes, databases and graph",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.9.0",
+    "@tauri-apps/plugin-dialog": "^2.4.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@tauri-apps/cli": "^2.9.0",
+    "typescript": "~5.9.0",
+    "vite": "^7.1.0"
+  }
+}
