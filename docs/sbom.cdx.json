@@ -39,19 +39,6 @@
     },
     {
       "type": "library",
-      "name": "ahash",
-      "version": "0.8.17",
-      "purl": "pkg:cargo/ahash@0.8.17",
-      "licenses": [
-        {
-          "license": {
-            "name": "MIT OR Apache-2.0"
-          }
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "aho-corasick",
       "version": "1.1.5",
       "purl": "pkg:cargo/aho-corasick@1.1.5",
@@ -107,19 +94,6 @@
       "name": "anyhow",
       "version": "1.0.105",
       "purl": "pkg:cargo/anyhow@1.0.105",
-      "licenses": [
-        {
-          "license": {
-            "name": "MIT OR Apache-2.0"
-          }
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "arbitrary",
-      "version": "1.5.0",
-      "purl": "pkg:cargo/arbitrary@1.5.0",
       "licenses": [
         {
           "license": {
@@ -624,6 +598,19 @@
     },
     {
       "type": "library",
+      "name": "constant_time_eq",
+      "version": "0.6.2",
+      "purl": "pkg:cargo/constant_time_eq@0.6.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "CC0-1.0 OR MIT-0 OR Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "cookie",
       "version": "0.18.4",
       "purl": "pkg:cargo/cookie@0.18.4",
@@ -887,19 +874,6 @@
       "name": "deranged",
       "version": "0.5.9",
       "purl": "pkg:cargo/deranged@0.5.9",
-      "licenses": [
-        {
-          "license": {
-            "name": "MIT OR Apache-2.0"
-          }
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "derive_arbitrary",
-      "version": "1.5.0",
-      "purl": "pkg:cargo/derive_arbitrary@1.5.0",
       "licenses": [
         {
           "license": {
@@ -1769,19 +1743,6 @@
     {
       "type": "library",
       "name": "hashbrown",
-      "version": "0.14.5",
-      "purl": "pkg:cargo/hashbrown@0.14.5",
-      "licenses": [
-        {
-          "license": {
-            "name": "MIT OR Apache-2.0"
-          }
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "hashbrown",
       "version": "0.17.2",
       "purl": "pkg:cargo/hashbrown@0.17.2",
       "licenses": [
@@ -1795,8 +1756,8 @@
     {
       "type": "library",
       "name": "hashlink",
-      "version": "0.9.1",
-      "purl": "pkg:cargo/hashlink@0.9.1",
+      "version": "0.12.3",
+      "purl": "pkg:cargo/hashlink@0.12.3",
       "licenses": [
         {
           "license": {
@@ -2432,8 +2393,8 @@
     {
       "type": "library",
       "name": "libsqlite3-sys",
-      "version": "0.30.1",
-      "purl": "pkg:cargo/libsqlite3-sys@0.30.1",
+      "version": "0.41.0",
+      "purl": "pkg:cargo/libsqlite3-sys@0.41.0",
       "licenses": [
         {
           "license": {
@@ -2668,6 +2629,19 @@
       "name": "new_debug_unreachable",
       "version": "1.0.6",
       "purl": "pkg:cargo/new_debug_unreachable@1.0.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nix",
+      "version": "0.32.0",
+      "purl": "pkg:cargo/nix@0.32.0",
       "licenses": [
         {
           "license": {
@@ -3523,9 +3497,22 @@
     },
     {
       "type": "library",
+      "name": "rsqlite-vfs",
+      "version": "0.2.0",
+      "purl": "pkg:cargo/rsqlite-vfs@0.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "rusqlite",
-      "version": "0.32.1",
-      "purl": "pkg:cargo/rusqlite@0.32.1",
+      "version": "0.44.0",
+      "purl": "pkg:cargo/rusqlite@0.44.0",
       "licenses": [
         {
           "license": {
@@ -4020,6 +4007,19 @@
       "name": "soup3-sys",
       "version": "0.9.0",
       "purl": "pkg:cargo/soup3-sys@0.9.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sqlite-wasm-rs",
+      "version": "0.7.1",
+      "purl": "pkg:cargo/sqlite-wasm-rs@0.7.1",
       "licenses": [
         {
           "license": {
@@ -4700,6 +4700,19 @@
         {
           "license": {
             "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typed-path",
+      "version": "0.13.0",
+      "purl": "pkg:cargo/typed-path@0.13.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT OR Apache-2.0"
           }
         }
       ]
@@ -5954,32 +5967,6 @@
     },
     {
       "type": "library",
-      "name": "zerocopy",
-      "version": "0.8.66",
-      "purl": "pkg:cargo/zerocopy@0.8.66",
-      "licenses": [
-        {
-          "license": {
-            "name": "BSD-2-Clause OR Apache-2.0 OR MIT"
-          }
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "zerocopy-derive",
-      "version": "0.8.66",
-      "purl": "pkg:cargo/zerocopy-derive@0.8.66",
-      "licenses": [
-        {
-          "license": {
-            "name": "BSD-2-Clause OR Apache-2.0 OR MIT"
-          }
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "zerofrom",
       "version": "0.1.8",
       "purl": "pkg:cargo/zerofrom@0.1.8",
@@ -6009,6 +5996,19 @@
       "name": "zeroize",
       "version": "1.9.2",
       "purl": "pkg:cargo/zeroize@1.9.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0 OR MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zeroize_derive",
+      "version": "1.5.0",
+      "purl": "pkg:cargo/zeroize_derive@1.5.0",
       "licenses": [
         {
           "license": {
@@ -6059,8 +6059,8 @@
     {
       "type": "library",
       "name": "zip",
-      "version": "2.6.1",
-      "purl": "pkg:cargo/zip@2.6.1",
+      "version": "9.10.1",
+      "purl": "pkg:cargo/zip@9.10.1",
       "licenses": [
         {
           "license": {

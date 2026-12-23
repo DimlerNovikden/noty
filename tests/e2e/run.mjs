@@ -74,7 +74,6 @@ async function launch(vault) {
     env: {
       ...process.env,
       NOTY_VAULT: vault,
-      WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${PORT}`,
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
